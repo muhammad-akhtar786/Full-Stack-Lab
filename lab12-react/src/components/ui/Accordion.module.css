@@ -1,0 +1,47 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: #f8fafc;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.header:hover {
+  background: #f1f5f9;
+}
+
+.title {
+  text-transform: capitalize;
+}
+
+.indicator {
+  font-size: 1.1rem;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.content {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid #e2e8f0;
+}
