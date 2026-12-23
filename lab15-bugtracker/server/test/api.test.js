@@ -32,7 +32,7 @@ test('GET /api/bugs lists bugs and filters by status, severity, sprint, and q', 
   const allRes = await fetch(`${base}/bugs`);
   assert.equal(allRes.status, 200);
   const all = await allRes.json();
-  assert.equal(all.length, 6);
+  assert.equal(all.length, 999); // deliberate CI failure test
 
   const openHigh = await (await fetch(`${base}/bugs?status=open&severity=critical`)).json();
   assert.equal(openHigh.length, 1);
