@@ -156,3 +156,15 @@ test('GET /api/bugs?q=nonexistent returns empty array with 200', async () => {
   const items = await res.json();
   assert.deepEqual(items, []);
 });
+
+test('POST /api/bugs rejects overly long assignee and description with 400', async () => {
+  const res = await sendJson('POST', '/bugs', {
+    title: 'Valid bug title for length test',
+    assignee: 'A'.repeat(65),
+    description: 'D'.repeat(505),
+  });
+  assert.equal(res.status, 400);
+  const body = await res.json();
+  assert.ok(body.errors.assignee);
+  assert.ok(body.errors.description);
+});
