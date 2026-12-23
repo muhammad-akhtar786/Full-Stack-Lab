@@ -168,3 +168,14 @@ test('POST /api/bugs rejects overly long assignee and description with 400', asy
   assert.ok(body.errors.assignee);
   assert.ok(body.errors.description);
 });
+
+test('PATCH /api/bugs/:id updates status while preserving other fields', async () => {
+  const before = await (await fetch(`${base}/bugs/1`)).json();
+  const patch = await sendJson('PATCH', '/bugs/1', { status: 'resolved' });
+  assert.equal(patch.status, 200);
+  const after = await patch.json();
+  assert.equal(after.status, 'resolved');
+  assert.equal(after.severity, before.severity);
+  assert.equal(after.assignee, before.assignee);
+  assert.equal(after.sprint, before.sprint);
+});
