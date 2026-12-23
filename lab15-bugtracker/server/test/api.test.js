@@ -149,3 +149,10 @@ test('CORS allows configured frontend origin and rejects disallowed origin', asy
   });
   assert.equal(blocked.headers.get('access-control-allow-origin'), null);
 });
+
+test('GET /api/bugs?q=nonexistent returns empty array with 200', async () => {
+  const res = await fetch(`${base}/bugs?q=definitely-no-match-xyz`);
+  assert.equal(res.status, 200);
+  const items = await res.json();
+  assert.deepEqual(items, []);
+});
